@@ -1331,9 +1331,10 @@ static int exfat_setattr(struct dentry *dentry, struct iattr *attr)
 	return error;
 }
 
-static int exfat_getattr(struct vfsmount *mnt, struct dentry *dentry, struct kstat *stat)
+static int exfat_getattr(const struct path *path, struct kstat *stat,
+			 u32 request_mask, unsigned int flags)
 {
-	struct inode *inode = dentry->d_inode;
+	struct inode *inode = d_inode(path->dentry);
 
 	DPRINTK("exfat_getattr entered\n");
 
